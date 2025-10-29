@@ -5,7 +5,6 @@ set.seed(448)  # For reproducibility
 
 library(ggplot2)
 library(leaps)
-library(ROCR) #ROC Curve
 library(kknn) 
 library(rpart)
 library(gbm)
@@ -151,3 +150,4 @@ best_iter_nonsmoker <- gbm.perf(gbm_nonsmoker, method = "cv")
 gbm_pred_nonsmoker <- predict(gbm_nonsmoker, test_nonsmoker, n.trees = best_iter_nonsmoker)
 rmse_nonsmoker <- sqrt(mean((test_nonsmoker$charges - gbm_pred_nonsmoker)^2))
 rmse_nonsmoker
+
